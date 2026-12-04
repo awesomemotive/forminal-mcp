@@ -87,8 +87,9 @@ The server is hosted, so this repo has no server code. These are the files each 
 
 | File | For |
 |---|---|
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` | Claude Code plugin and marketplace |
-| `skills/forminal/SKILL.md` | The Forminal skill, which tells an agent when and how to use the tools (Claude Code, Antigravity and Kiro) |
+| `claude-code/` | Claude Code plugin: its manifest, icon, server, a copy of the skill and its own README. This folder is what goes to the Claude plugin directory |
+| `.claude-plugin/marketplace.json` | Claude Code marketplace for this repo, pointing at `claude-code/` |
+| `skills/forminal/SKILL.md` | The Forminal skill, which tells an agent when and how to use the tools (Antigravity and Kiro; Claude Code uses the copy in `claude-code/skills/`, so change both together) |
 | `plugin.json`, `mcp.json` | Agent Plugins format: the ChatGPT and Codex plugin (its listing and review details sit under `extensions.com.openai`), Kiro powers and other Agent Plugins clients |
 | `.agents/plugins/marketplace.json` | The Codex and ChatGPT desktop marketplace for this repo |
 | `.antigravity-plugin/`, `mcp_config.json`, `rules/forminal.md` | Antigravity plugin: its manifest and Marketplace README, the server and an always-on rule. Its logo is in assets/. It uses `skills/forminal/` too |
