@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "forminal",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Build forms by chat, embed them on any website and read the submissions, through the hosted Forminal MCP server.",
   "author": {
     "name": "Awesome Tools LLC",
