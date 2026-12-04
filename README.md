@@ -106,4 +106,4 @@ The server is hosted, so this repo has no server code. These are the files each 
 
 ## License
 
-The files in this repository are MIT licensed. See [LICENSE](LICENSE). The Forminal service itself is covered by its [terms](https://forminal.ai/terms/).
+The files in this repository are MIT licensed. See [LICENSE](LICENSE.md). The Forminal service itself is covered by its [terms](https://forminal.ai/terms/).
