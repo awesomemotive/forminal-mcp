@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "forminal",
-  "version": "1.1.1",
+  "version": "1.1.4",
   "description": "Build forms by chat, embed them on any website and read the submissions, through the hosted Forminal MCP server.",
   "author": {
     "name": "Awesome Tools LLC",
@@ -72,7 +72,7 @@
               "description": "Change a form without losing its fields",
               "prompt": "Add a required phone number field to my Workshop Sign-Up form.",
               "tools_triggered": "get_agent_instructions, get_form, update_form",
-              "expected_behavior": "Reads the form, adds a required Phone field after the existing fields, keeps every other field, saves it and confirms the change. The form stays published."
+              "expected_behavior": "Reads the form, adds a required Phone field, keeps every other field, saves it and confirms the change. The form stays published."
             },
             {
               "description": "Export submissions to CSV",
