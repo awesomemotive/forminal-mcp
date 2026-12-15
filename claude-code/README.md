@@ -18,13 +18,13 @@ Most of the tools only read: your forms, their submissions, analytics, links, in
 ### Publish
 
 - publish_form publishes a form, and set_forms_status publishes or unpublishes up to 50 at once. A published form can be opened and filled in by anyone with its link, and by every visitor to a page where it's embedded.
-- update_form and restore_form_revision change a published form, and the change goes live at once.
+- update_form, edit_form and restore_form_revision change a published form, and the change goes live at once.
 - publish_submission_page puts a Submission Page (a page built from a form's submissions) at a public address, and update_submission_page can publish or unpublish one. set_submission_page_entries sets submissions live on a page, which shows their answers to anyone who opens it. Forminal's instructions tell Claude to do this only when you ask. Submission Pages need the Business plan.
 
 ### Send
 
 - No tool sends an email or a message when it runs.
-- create_form and update_form can set up a form's notification emails. After that, Forminal sends an email for each new submission to the recipients you chose, and a recipient can be the email address the person filling in the form typed.
+- create_form, update_form and edit_form can set up a form's notification emails. After that, Forminal sends an email for each new submission to the recipients you chose, and a recipient can be the email address the person filling in the form typed.
 
 ### Delete
 
@@ -33,11 +33,12 @@ Most of the tools only read: your forms, their submissions, analytics, links, in
 - delete_submission_page permanently deletes a Submission Page, and its address stops working. The submissions stay.
 - Each delete takes two steps. Until Claude sets confirm to true, nothing is deleted, and the call answers with what would go, which Claude shows you. Claude sets confirm to true only after you agree. Deleted forms, submissions and pages can't be brought back.
 - update_form replaces the whole form. If the new version leaves out fields the form has, the update is refused unless Claude sets replace to true, which it does only when you asked to remove those fields. update_form and restore_form_revision keep the form as it was as a version first, so restore_form_revision can put it back.
+- edit_form changes some fields or settings of a form by field id, without sending the whole form, and the fields its remove_fields step names are deleted. It keeps the form as it was as a version first too, and when one of its steps fails, nothing is saved.
 
 ### Pay
 
 - No tool takes, sends or refunds a payment, and none can see card details.
-- create_form and update_form can add a payment field to a form. It can't charge anyone until you connect a Stripe account and set the amount in the Forminal builder yourself.
+- create_form, update_form and edit_form can add a payment field to a form. It can't charge anyone until you connect a Stripe account and set the amount in the Forminal builder yourself.
 
 ### Change access
 
