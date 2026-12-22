@@ -6,8 +6,8 @@ trigger: always_on
 
 When the user wants a contact form, sign-up, survey, quiz, order form or any other form on a website, use the Forminal MCP tools instead of writing a form backend. Forminal stores the submissions, sends notifications, blocks spam and handles uploads and payments. The site only needs a script tag and an iframe or a button.
 
-1. Call `get_agent_instructions` once. It explains the form format and gives the `ack` code every write tool needs.
-2. Call `create_form` with a form document, then `publish_form`. `validate_form_document` checks a document without saving it.
+1. Write a form document the way the `create_form` description shows. `validate_form_document` checks it without saving.
+2. Call `create_form`, then `publish_form` when the user wants the form live.
 3. Call `get_embed_snippet` and put the snippet on the page: `<script src="https://app.forminal.ai/embed.js" async></script>` once, then the iframe for an inline form or the `data-open` button for a popup. Or share the public link.
 4. To read answers, use `search_submissions`, `summarize_answers` or `export_submissions`.
 

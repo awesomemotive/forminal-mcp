@@ -26,8 +26,8 @@ The plugin connects to the hosted Forminal MCP server at `https://app.forminal.a
 ## Access and deletes
 
 - The agent works as you, on your plan and your forms. You can disconnect it at any time under **Connected Assistants** on the API keys tab in Forminal, and its next call is refused.
-- Every tool that creates, changes, publishes or deletes something takes an `ack` code from the [agent instructions](https://app.forminal.ai/llms.txt), so the agent reads how Forminal works before it changes anything.
-- Deleting forms or submissions takes two steps. The agent first gets a summary of what would go, and only deletes after you agree.
+- The agent changes only what you ask for. Replacing a form with a version that leaves out some of its fields is refused unless you asked to remove them.
+- Deleting forms or submissions takes two steps. The agent first gets a summary of what would go, and only deletes after you agree. Deleted forms stay in Trash for 30 days; deleted submissions can't be brought back.
 
 The free Lite plan includes unlimited forms and submissions, with no card needed. Some features, such as Form Analytics, need a paid plan. See [Pricing](https://forminal.ai/pricing/).
 
