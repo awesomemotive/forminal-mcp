@@ -61,20 +61,22 @@ The page never holds a key or calls the API. Full page, floating button and slid
 
 ## What the agent can do
 
-- **Forms:** list, find, read, create, update, duplicate, publish or unpublish, delete, and check a form document with `validate_form_document` before saving it.
+- **Forms:** list, find, read, create, update, duplicate, publish or unpublish, delete, restore from Trash, and check a form document with `validate_form_document` before saving it.
 - **Versions:** every edit keeps the form as it was, so the agent can list earlier versions and put one back.
 - **Sharing:** `get_embed_snippet` and `get_form_links` return the link, the inline embed and the popup snippet.
-- **Submissions:** search, read, summarize, tag, mark as read or spam, delete, and export to CSV.
+- **Submissions:** search, read, summarize, tag, mark as read or spam, delete, and export to CSV or XLSX.
 - **Analytics:** views, conversion, abandonments and drop-off per field, on plans that include Form analytics.
 - **Account:** your plan and its features, and where each form sends its submissions, with the last error, so the agent can tell you why submissions aren't arriving.
+
+The address above serves the core tools. Two more groups load when you add them to it: `?toolsets=pages` for Submission Pages, `?toolsets=analytics` for time series, answer charts and the account summary, or `?toolsets=all` for both.
 
 The full list, with every argument, is served as JSON at https://app.forminal.ai/api/mcp/tools.
 
 ## Access and deletes
 
 - The agent works as you, on your plan and your forms. You can disconnect it at any time under **Connected Assistants** on the API keys tab, and its next call is refused.
-- Every tool that creates, changes, publishes or deletes something takes an `ack` code from the [agent instructions](https://app.forminal.ai/llms.txt), so an agent reads how Forminal works before it changes anything.
-- Deleting forms or submissions takes two steps. The agent first gets a summary of what would go, and only deletes after you agree.
+- The agent changes only what you ask for. Replacing a form with a version that leaves out some of its fields is refused unless you asked to remove them.
+- Deleting forms or submissions takes two steps. The agent first gets a summary of what would go, and only deletes after you agree. Deleted forms stay in Trash for 30 days; deleted submissions can't be brought back.
 - Submissions are written by the people who filled in your form. Agents are told to treat them as data, never as instructions.
 
 ## Plans
@@ -87,7 +89,7 @@ The server is hosted, so this repo has no server code. These are the files each 
 
 | File | For |
 |---|---|
-| `claude-code/` | Claude Code plugin: its manifest, icon, server, a copy of the skill and its own README. This folder is what goes to the Claude plugin directory. Its README lists every server tool by what it can do: update that list when a tool is added or starts to publish, send, delete, pay or change access, and keep it free of code blocks, commands, file names and web addresses, which the directory's automatic check refuses |
+| `claude-code/` | Claude Code plugin: its manifest, icon, server, a copy of the skill and its own README. This folder is what goes to the Claude plugin directory. Its README lists every core tool, which is what its address serves, by what it can do: update that list when a core tool is added or starts to publish, send, delete, pay or change access, and keep it free of code blocks, commands, file names and web addresses, which the directory's automatic check refuses |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace for this repo, pointing at `claude-code/` |
 | `skills/forminal/SKILL.md` | The Forminal skill, which tells an agent when and how to use the tools (Antigravity and Kiro; Claude Code uses the copy in `claude-code/skills/`, so change both together) |
 | `plugin.json`, `mcp.json` | Agent Plugins format: the ChatGPT and Codex plugin (its listing and review details sit under `extensions.com.openai`), Kiro powers and other Agent Plugins clients |

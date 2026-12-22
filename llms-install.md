@@ -40,4 +40,4 @@ Forminal is a hosted, remote MCP server. There is nothing to download, build or 
 
 4. Check it works by calling the `list_forms` tool. A new account answers with an empty list.
 
-Then call `get_agent_instructions` before the first change: every write tool needs the `ack` code it returns. See the README for what the tools do.
+The tool descriptions say what each tool takes. See the README for what the tools do.
